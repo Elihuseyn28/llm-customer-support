@@ -1,0 +1,45 @@
+============================================================
+SAMPLE REQUEST / RESPONSE LOG
+(Bu fayl təqdimat üçündür — əsl API açarı yoxdur)
+============================================================
+
+REQUEST:
+Sifarişim 2 həftədir gəlməyib, izləmə nömrəsi də işləmir!
+
+RAW_RESPONSE:
+{"category":"shipping","urgency":"high","sentiment":"negative","reply_az":"Bağışlayın, gecikmə üçün üzr istəyirik. İzləmə nömrənizi və sifariş kodunuzu göndərin, dərhal statusunu yoxlayıb sizə yazacağıq.","suggested_actions":["sifariş statusunu yoxla","müştəriyə yeniləmə göndər"]}
+
+PARSED:
+{
+  "category": "shipping",
+  "urgency": "high",
+  "sentiment": "negative",
+  "reply_az": "Bağışlayın, gecikmə üçün üzr istəyirik. İzləmə nömrənizi və sifariş kodunuzu göndərin, dərhal statusunu yoxlayıb sizə yazacağıq.",
+  "suggested_actions": [
+    "sifariş statusunu yoxla",
+    "müştəriyə yeniləmə göndər"
+  ]
+}
+
+TOKENS: prompt=412 completion=98 total=510
+ESTIMATED_COST_USD: $0.000121
+MODEL: gpt-4o-mini
+
+============================================================
+
+REQUEST:
+Hesabıma daxil ola bilmirəm, şifrəni unutmuşam.
+
+RAW_RESPONSE:
+Here is the JSON:
+```json
+{"category":"account","urgency":"medium","sentiment":"neutral","reply_az":"Şifrə sıfırlama səhifəsindən e-poçtunuza link göndərə bilərsiniz. Link gəlməsə, spam qovluğunu yoxlayın.","suggested_actions":["şifrə sıfırlama təlimatı göndər","hesab kilidini yoxla"]}
+```
+
+NOTE: Yuxarıdakı kimi "çirkli" cavabda parser markdown və əlavə mətni təmizləyib JSON-u çıxarır.
+Əgər JSON pozulubsa, error handling retry işə düşür.
+
+TOKENS: prompt=405 completion=110 total=515
+ESTIMATED_COST_USD: $0.000127
+
+============================================================
